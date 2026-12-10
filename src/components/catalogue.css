@@ -57,6 +57,10 @@
 .fc-empty svg { color: var(--fc-fresh); }
 .fc-empty h3 { color: var(--fc-forest); margin: 12px 0 4px; font-size: 1.3rem; }
 .fc-empty p { margin: 0 0 18px; }
+.fc-status-error { border-color: #f3c4b3; background: #fff9f6; }
+.fc-status-error svg { color: var(--fc-red); }
+.fc-spin { animation: fc-spin 0.9s linear infinite; }
+@keyframes fc-spin { to { transform: rotate(360deg); } }
 
 .fc-btn { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--fc-line); background: #fff; color: var(--fc-forest); border-radius: 10px; padding: 9px 14px; font-weight: 700; cursor: pointer; }
 .fc-btn:hover { border-color: var(--fc-fresh); }
@@ -76,7 +80,7 @@
 .fc-stat span { font-size: .85rem; color: var(--fc-muted); }
 .fc-stat.is-warn { background: #fff6e5; color: var(--fc-warn); }
 
-.fc-form { border: 1.5px solid var(--fc-fresh); border-radius: 16px; padding: 18px; margin-bottom: 22px; background: #fbfdf9; }
+.fc-form { border: 1.5px solid var(--fc-fresh); border-radius: 16px; padding: 18px; margin-bottom: 22px; background: #fbfdf9; scroll-margin-top: 84px; }
 .fc-form-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
 .fc-form-head h2 { margin: 0; font-size: 1.2rem; color: var(--fc-forest); }
 .fc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
@@ -85,6 +89,8 @@
 .fc-span-2 { grid-column: span 2; }
 .fc-form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
 .fc-error { color: var(--fc-red); font-weight: 600; margin: 10px 0 0; }
+.fc-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; margin: 0 0 16px; border: 1px solid #f3c4b3; border-radius: 12px; background: #fff9f6; }
+.fc-banner span { display: inline-flex; align-items: center; gap: 8px; }
 .fc-toggle { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--fc-forest); cursor: pointer; }
 .fc-toggle input { accent-color: var(--fc-fresh); width: 16px; height: 16px; }
 .fc-confirm { display: inline-flex; gap: 6px; align-items: center; font-weight: 600; font-size: .85rem; }

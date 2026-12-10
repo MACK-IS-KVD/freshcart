@@ -9,17 +9,17 @@ const make = (id, name, category, price, unit, emoji, colour, stock = 25) => ({
 })
 
 export const demoProducts = [
-  make(1, 'Fresh Tomatoes', 'Vegetables', 40, '500g', '🍅', '#fde8e4'),
-  make(2, 'Crunchy Carrots', 'Vegetables', 35, '500g', '🥕', '#ffeedd'),
-  make(3, 'Broccoli', 'Vegetables', 60, '1 pc', '🥦', '#e6f4e1'),
-  make(4, 'Bananas', 'Fruits', 55, '6 pcs', '🍌', '#fff6cf'),
-  make(5, 'Red Apples', 'Fruits', 180, '1kg', '🍎', '#fde4e4'),
-  make(6, 'Toned Milk', 'Dairy', 30, '500ml', '🥛', '#e8f1fb'),
-  make(7, 'Paneer', 'Dairy', 95, '200g', '🧀', '#fff3d6'),
-  make(8, 'Brown Bread', 'Bakery', 50, '400g', '🍞', '#f6eadc'),
-  make(9, 'Basmati Rice', 'Staples', 140, '1kg', '🍚', '#eef0e8'),
-  make(10, 'Roasted Almonds', 'Snacks', 220, '200g', '🥜', '#f3e5d8'),
-  make(11, 'Orange Juice', 'Beverages', 110, '1L', '🧃', '#ffecd1'),
+  make('demo-1', 'Fresh Tomatoes', 'Vegetables', 40, '500g', '🍅', '#fde8e4'),
+  make('demo-2', 'Crunchy Carrots', 'Vegetables', 35, '500g', '🥕', '#ffeedd'),
+  make('demo-3', 'Broccoli', 'Vegetables', 60, '1 pc', '🥦', '#e6f4e1'),
+  make('demo-4', 'Bananas', 'Fruits', 55, '6 pcs', '🍌', '#fff6cf'),
+  make('demo-5', 'Red Apples', 'Fruits', 180, '1kg', '🍎', '#fde4e4'),
+  make('demo-6', 'Toned Milk', 'Dairy', 30, '500ml', '🥛', '#e8f1fb'),
+  make('demo-7', 'Paneer', 'Dairy', 95, '200g', '🧀', '#fff3d6'),
+  make('demo-8', 'Brown Bread', 'Bakery', 50, '400g', '🍞', '#f6eadc'),
+  make('demo-9', 'Basmati Rice', 'Staples', 140, '1kg', '🍚', '#eef0e8'),
+  make('demo-10', 'Roasted Almonds', 'Snacks', 220, '200g', '🥜', '#f3e5d8'),
+  make('demo-11', 'Orange Juice', 'Beverages', 110, '1L', '🧃', '#ffecd1'),
 ]
 
 export const categories = [...new Set(demoProducts.map((p) => p.category))]

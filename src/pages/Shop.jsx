@@ -1,15 +1,13 @@
 import { useMemo, useState } from 'react';
-import { ArrowUpDown } from 'lucide-react';
+import { AlertCircle, ArrowUpDown, Loader2, RefreshCw } from 'lucide-react';
 import SearchBar from '../components/SearchBar';
 import CategoryFilter from '../components/CategoryFilter';
 import ProductGrid from '../components/ProductGrid';
 import { CATEGORIES } from '../data/productCatalogue';
-import { useInventory } from '../utils/inventoryStorage';
 import { useCartActions } from '../utils/cartAdapter';
 import '../components/catalogue.css';
 
-export default function Shop() {
-  const { products } = useInventory();
+export default function Shop({ products = [], loading = false, error = null, onRetry }) {
   const { addToCart, quantityInCart } = useCartActions();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All');
@@ -48,20 +46,46 @@ export default function Shop() {
         <SearchBar value={query} onChange={setQuery} />
       </header>
 
-      <div className="fc-toolbar">
-        <CategoryFilter categories={categories} active={category} onChange={setCategory} counts={counts} />
-        <label className="fc-sort">
-          <ArrowUpDown size={16} aria-hidden="true" />
-          <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort by price">
-            <option value="default">Featured</option>
-            <option value="low">Price: low to high</option>
-            <option value="high">Price: high to low</option>
-          </select>
-        </label>
-      </div>
+      {loading && (
+        <div className="fc-empty fc-status" role="status" aria-live="polite">
+          <Loader2 size={40} className="fc-spin" aria-hidden="true" />
+          <h3>Loading fresh groceries…</h3>
+          <p>Fetching the latest catalogue from FreshCart.</p>
+        </div>
+      )}
 
-      <p className="fc-results">{visible.length} {visible.length === 1 ? 'item' : 'items'}</p>
-      <ProductGrid products={visible} onAdd={addToCart} quantityInCart={quantityInCart} onClear={clearAll} />
+      {!loading && error && (
+        <div className="fc-empty fc-status fc-status-error" role="alert">
+          <AlertCircle size={40} aria-hidden="true" />
+          <h3>Could not load products</h3>
+          <p>{error}</p>
+          {onRetry && (
+            <button type="button" className="fc-btn fc-btn-primary" onClick={onRetry}>
+              <RefreshCw size={16} aria-hidden="true" />
+              Try again
+            </button>
+          )}
+        </div>
+      )}
+
+      {!loading && !error && (
+        <>
+          <div className="fc-toolbar">
+            <CategoryFilter categories={categories} active={category} onChange={setCategory} counts={counts} />
+            <label className="fc-sort">
+              <ArrowUpDown size={16} aria-hidden="true" />
+              <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort by price">
+                <option value="default">Featured</option>
+                <option value="low">Price: low to high</option>
+                <option value="high">Price: high to low</option>
+              </select>
+            </label>
+          </div>
+
+          <p className="fc-results">{visible.length} {visible.length === 1 ? 'item' : 'items'}</p>
+          <ProductGrid products={visible} onAdd={addToCart} quantityInCart={quantityInCart} onClear={clearAll} />
+        </>
+      )}
     </main>
   );
 }
