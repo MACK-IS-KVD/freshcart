@@ -1,122 +1,73 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { BrowserRouter, Link, Route, Routes, useSearchParams } from 'react-router-dom'
+import { CartProvider } from './context/CartContext'
+import { BudgetProvider } from './context/BudgetContext'
+import Navbar from './components/Navbar'
+import Footer from './components/Footer'
+import ProductCard from './components/ProductCard'
+import Home from './pages/Home'
+import Cart from './pages/Cart'
+import Checkout from './pages/Checkout'
+import Budget from './pages/Budget'
+import Orders from './pages/Orders'
+import { categories, demoProducts } from './data/demoProducts'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+// Simple product list. Swap this for the catalogue module when it is ready.
+function Shop() {
+  const [params] = useSearchParams()
+  const selected = params.get('category')
+  const products = selected ? demoProducts.filter((p) => p.category === selected) : demoProducts
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    <section className="container section">
+      <h1>{selected || 'All groceries'}</h1>
+      <div className="chips">
+        <Link className={!selected ? 'chip active' : 'chip'} to="/shop">All</Link>
+        {categories.map((c) => (
+          <Link key={c} className={selected === c ? 'chip active' : 'chip'} to={`/shop?category=${c}`}>
+            {c}
+          </Link>
+        ))}
+      </div>
+      <div className="grid">
+        {products.map((p) => <ProductCard key={p.id} product={p} />)}
+      </div>
+      {products.length === 0 && <p>No products in this category.</p>}
+    </section>
   )
 }
 
-export default App
+function Message({ title, text }) {
+  return (
+    <section className="container section message">
+      <h1>{title}</h1>
+      <p>{text}</p>
+      <Link className="btn" to="/shop">Browse groceries</Link>
+    </section>
+  )
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <BudgetProvider>
+        <CartProvider>
+          <Navbar />
+          <main>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/shop" element={<Shop />} />
+              <Route path="/budget" element={<Budget />} />
+              <Route path="/cart" element={<Cart />} />
+              <Route path="/checkout" element={<Checkout />} />
+              <Route path="/orders" element={<Orders />} />
+              <Route path="/orders/:id" element={<Orders />} />
+              <Route path="*" element={<Message title="Page not found" text="Check the address and try again." />} />
+            </Routes>
+          </main>
+          <Footer />
+        </CartProvider>
+      </BudgetProvider>
+    </BrowserRouter>
+  )
+}
