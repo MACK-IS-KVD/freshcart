@@ -23,28 +23,35 @@
   align-items: center;
   gap: 10px;
   margin-right: auto;
-  color: #126239;
+  color: #c62828;
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .logo-text {
   font-family: 'Nunito', sans-serif;
-  font-size: 32px;
+  font-size: 34px;
   font-weight: 900;
-  letter-spacing: -1.4px;
+  letter-spacing: -1.5px;
   line-height: 1;
+  color: #c62828;
 }
 
 .logo svg {
   width: 36px;
   height: 36px;
-  stroke-width: 2.8;
+  stroke-width: 3;
   flex-shrink: 0;
+  color: #c62828;
 }
 
 .logo:hover {
-  color: #0a4728;
+  color: #8e1717;
+}
+
+.logo:hover .logo-text,
+.logo:hover svg {
+  color: #8e1717;
 }
 
 /* Navigation Links */
